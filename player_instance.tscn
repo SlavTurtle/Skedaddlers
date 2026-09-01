@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://bdd5ejkfdyah8"]
+
+[ext_resource type="Script" uid="uid://62hgj180sacp" path="res://player_controller.gd" id="1_xluoj"]
+[ext_resource type="Texture2D" uid="uid://dlk6mncisfd14" path="res://star.png" id="2_3g367"]
+[ext_resource type="SpriteFrames" uid="uid://dm65mh0xyi3vv" path="res://creature_frames.tres" id="2_ilghq"]
+[ext_resource type="Script" uid="uid://ckadafcicx85c" path="res://player_hud.gd" id="5_mpgq0"]
+[ext_resource type="Script" uid="uid://b3c7tx36oo8f1" path="res://player_sprite_manager.gd" id="24_ejs8e"]
+
+[sub_resource type="Curve" id="Curve_g4v7s"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.11442006, 0.48693585), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_yf5fn"]
+offsets = PackedFloat32Array(0.38833332, 0.96166664)
+colors = PackedColorArray(0.6748146, 0.67481464, 0.6748144, 1, 1, 1, 1, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 50.0
+
+[node name="PlayerInstance" type="CharacterBody2D" unique_id=784024300]
+texture_filter = 1
+motion_mode = 1
+script = ExtResource("1_xluoj")
+SKIN = 6
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1576727139]
+position = Vector2(0, 45)
+scale = Vector2(1.5, 1.5)
+sprite_frames = ExtResource("2_ilghq")
+frame = 6
+offset = Vector2(0, -30)
+script = ExtResource("24_ejs8e")
+anim_amplitude_multiplier = null
+anim_frequency_multiplier = null
+speed_particle_threshold = null
+
+[node name="WalkParticles" type="CPUParticles2D" parent="Sprite" unique_id=1029795326]
+z_index = -1
+position = Vector2(-20, -5)
+scale = Vector2(0.6666667, 0.6666667)
+emitting = false
+amount = 20
+texture = ExtResource("2_3g367")
+randomness = 0.25
+lifetime_randomness = 0.25
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.2
+scale_amount_max = 0.4
+scale_amount_curve = SubResource("Curve_g4v7s")
+color_ramp = SubResource("Gradient_yf5fn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=821286842]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=997468896]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1739590064]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_mpgq0")
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="CanvasLayer/Control" unique_id=1802153744]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -350.0
+offset_right = 350.0
+grow_vertical = 0
+joystick_size = 150.0
+tip_size = 75.0
+deadzone_ratio = 0.1
+action_left = &"move_left"
+action_right = &"move_right"
+action_up = &"move_up"
+action_down = &"move_down"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=780837421]
+layout_mode = 0
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=828349020]
