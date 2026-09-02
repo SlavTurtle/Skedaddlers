@@ -21,24 +21,21 @@ radius = 50.0
 texture_filter = 1
 motion_mode = 1
 script = ExtResource("1_xluoj")
-SKIN = 6
+SKIN = 7
+camera_lookahead = 75.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1576727139]
 position = Vector2(0, 45)
 scale = Vector2(1.5, 1.5)
 sprite_frames = ExtResource("2_ilghq")
-frame = 6
+frame = 7
 offset = Vector2(0, -30)
 script = ExtResource("24_ejs8e")
-anim_amplitude_multiplier = null
-anim_frequency_multiplier = null
-speed_particle_threshold = null
 
 [node name="WalkParticles" type="CPUParticles2D" parent="Sprite" unique_id=1029795326]
 z_index = -1
 position = Vector2(-20, -5)
 scale = Vector2(0.6666667, 0.6666667)
-emitting = false
 amount = 20
 texture = ExtResource("2_3g367")
 randomness = 0.25
@@ -58,6 +55,7 @@ scale_amount_curve = SubResource("Curve_g4v7s")
 color_ramp = SubResource("Gradient_yf5fn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=821286842]
+visible = false
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=997468896]
@@ -92,3 +90,18 @@ action_down = &"move_down"
 layout_mode = 0
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=828349020]
+
+[node name="Camera" type="Camera2D" parent="." unique_id=239244352]
+position_smoothing_speed = 0.0
+
+[node name="NickShower" type="RichTextLabel" parent="." unique_id=1705562586]
+offset_left = -50.0
+offset_top = -65.0
+offset_right = 50.0
+offset_bottom = -25.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/normal_font_size = 12
+text = "Nickname"
+horizontal_alignment = 1
+vertical_alignment = 1
