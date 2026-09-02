@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://10g65n422en1"]
+
+[ext_resource type="SpriteFrames" uid="uid://dm65mh0xyi3vv" path="res://creature_frames.tres" id="1_b5ugo"]
+[ext_resource type="Script" uid="uid://bvamcudmwd4w7" path="res://background_skedaddler_movement.gd" id="2_2l2e5"]
+[ext_resource type="Texture2D" uid="uid://dlk6mncisfd14" path="res://star.png" id="3_2l2e5"]
+
+[sub_resource type="Curve" id="Curve_sfnvv"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.11442006, 0.48693585), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_t6mil"]
+offsets = PackedFloat32Array(0.38833332, 0.96166664)
+colors = PackedColorArray(0.6748146, 0.67481464, 0.6748144, 1, 1, 1, 1, 0)
+
+[node name="BackgroundSkedaddler" type="AnimatedSprite2D" unique_id=36284952]
+texture_filter = 1
+scale = Vector2(2.5, 2.5)
+sprite_frames = ExtResource("1_b5ugo")
+script = ExtResource("2_2l2e5")
+
+[node name="WalkParticles" type="CPUParticles2D" parent="." unique_id=966307276]
+z_index = -1
+position = Vector2(-17.599998, 23.6)
+scale = Vector2(0.6666667, 0.6666667)
+amount = 20
+texture = ExtResource("3_2l2e5")
+randomness = 0.25
+lifetime_randomness = 0.25
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.2
+scale_amount_max = 0.4
+scale_amount_curve = SubResource("Curve_sfnvv")
+color_ramp = SubResource("Gradient_t6mil")
