@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://ia120td84wk2"]
 
 [ext_resource type="Script" uid="uid://ywo8yq02rp1a" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://be06nv7qpgwtg" path="res://letterbox.tscn" id="3_1bvp3"]
 [ext_resource type="Shader" uid="uid://bkt8i8w5no4d2" path="res://outline.gdshader" id="3_272bh"]
 [ext_resource type="PackedScene" uid="uid://10g65n422en1" path="res://background_skedaddler.tscn" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://oj4rotbugf4y" path="res://letterbox.gd" id="4_lquwl"]
 [ext_resource type="SpriteFrames" uid="uid://dm65mh0xyi3vv" path="res://creature_frames.tres" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://bews535cvrcyt" path="res://main_menu_skin_chooser.gd" id="6_5vw27"]
 [ext_resource type="Texture2D" uid="uid://kmmk4xe372wu" path="res://arrow-left-svgrepo-com.svg" id="6_7mycd"]
@@ -133,34 +135,42 @@ frame = 4
 position = Vector2(-348.00003, 151.00003)
 frame = 2
 
-[node name="Center" type="CenterContainer" parent="UI/Menu" unique_id=2136119172]
+[node name="Letterbox" type="CanvasLayer" parent="." unique_id=1273951814 groups=["letterbox"] instance=ExtResource("3_1bvp3")]
+layer = 5
+script = ExtResource("4_lquwl")
+color = Color(1, 0.62352943, 0.27058825, 1)
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=1525950903]
+layer = 10
+
+[node name="Center" type="CenterContainer" parent="Overlay" unique_id=2136119172]
 unique_name_in_owner = true
-layout_mode = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="Panel" type="PanelContainer" parent="UI/Menu/Center" unique_id=1120437079]
+[node name="Panel" type="PanelContainer" parent="Overlay/Center" unique_id=1120437079]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
-[node name="Margin" type="MarginContainer" parent="UI/Menu/Center/Panel" unique_id=319474497]
+[node name="Margin" type="MarginContainer" parent="Overlay/Center/Panel" unique_id=319474497]
 layout_mode = 2
 theme_override_constants/margin_left = 25
 theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 25
 
-[node name="VBox" type="VBoxContainer" parent="UI/Menu/Center/Panel/Margin" unique_id=1568312577]
+[node name="VBox" type="VBoxContainer" parent="Overlay/Center/Panel/Margin" unique_id=1568312577]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="PanelContainer" type="PanelContainer" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=1611088381]
+[node name="PanelContainer" type="PanelContainer" parent="Overlay/Center/Panel/Margin/VBox" unique_id=1611088381]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_chip")
 
-[node name="Title" type="RichTextLabel" parent="UI/Menu/Center/Panel/Margin/VBox/PanelContainer" unique_id=979284577]
+[node name="Title" type="RichTextLabel" parent="Overlay/Center/Panel/Margin/VBox/PanelContainer" unique_id=979284577]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 35
 theme_override_font_sizes/bold_font_size = 33
@@ -169,7 +179,7 @@ text = "[color=#a047ff][wave]SKEDADDLERS"
 tab_size = 6
 horizontal_alignment = 1
 
-[node name="HostButton" type="Button" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=1407018922]
+[node name="HostButton" type="Button" parent="Overlay/Center/Panel/Margin/VBox" unique_id=1407018922]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
@@ -180,12 +190,12 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 text = "Host Game"
 
-[node name="Separator" type="HSeparator" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=82606561]
+[node name="Separator" type="HSeparator" parent="Overlay/Center/Panel/Margin/VBox" unique_id=82606561]
 layout_mode = 2
 theme_override_constants/separation = 4
 theme_override_styles/separator = SubResource("StyleBoxFlat_sep")
 
-[node name="CodeEntry" type="LineEdit" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=1023568764]
+[node name="CodeEntry" type="LineEdit" parent="Overlay/Center/Panel/Margin/VBox" unique_id=1023568764]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
@@ -197,7 +207,7 @@ placeholder_text = "Session code"
 alignment = 1
 max_length = 16
 
-[node name="JoinButton" type="Button" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=517990415]
+[node name="JoinButton" type="Button" parent="Overlay/Center/Panel/Margin/VBox" unique_id=517990415]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
@@ -208,14 +218,14 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 text = "Join Game"
 
-[node name="Status" type="Label" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=340693926]
+[node name="Status" type="Label" parent="Overlay/Center/Panel/Margin/VBox" unique_id=340693926]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Name" type="LineEdit" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=1303067810]
+[node name="Name" type="LineEdit" parent="Overlay/Center/Panel/Margin/VBox" unique_id=1303067810]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
@@ -227,15 +237,15 @@ placeholder_text = "Enter Name"
 alignment = 1
 max_length = 16
 
-[node name="Skins" type="PanelContainer" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=543963372]
+[node name="Skins" type="PanelContainer" parent="Overlay/Center/Panel/Margin/VBox" unique_id=543963372]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_chip")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/Menu/Center/Panel/Margin/VBox/Skins" unique_id=23601050]
+[node name="HBoxContainer" type="HBoxContainer" parent="Overlay/Center/Panel/Margin/VBox/Skins" unique_id=23601050]
 layout_mode = 2
 
-[node name="AnimSprite" type="AnimatedSprite2D" parent="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer" unique_id=769184851]
+[node name="AnimSprite" type="AnimatedSprite2D" parent="Overlay/Center/Panel/Margin/VBox/Skins/HBoxContainer" unique_id=769184851]
 unique_name_in_owner = true
 texture_filter = 1
 material = SubResource("ShaderMaterial_5vw27")
@@ -243,40 +253,40 @@ position = Vector2(131, 16)
 sprite_frames = ExtResource("5_lquwl")
 script = ExtResource("6_5vw27")
 
-[node name="Left" type="TouchScreenButton" parent="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer" unique_id=254509167]
+[node name="Left" type="TouchScreenButton" parent="Overlay/Center/Panel/Margin/VBox/Skins/HBoxContainer" unique_id=254509167]
 position = Vector2(-1.0000001, -15.000002)
 scale = Vector2(0.1, 0.1)
 texture_normal = ExtResource("6_7mycd")
 
-[node name="Right" type="TouchScreenButton" parent="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer" unique_id=542042390]
+[node name="Right" type="TouchScreenButton" parent="Overlay/Center/Panel/Margin/VBox/Skins/HBoxContainer" unique_id=542042390]
 position = Vector2(179.99998, -17.000002)
 scale = Vector2(0.1, 0.1)
 texture_normal = ExtResource("7_272bh")
 
-[node name="Lobby" type="CenterContainer" parent="UI/Menu" unique_id=831767432]
+[node name="Lobby" type="CenterContainer" parent="Overlay" unique_id=831767432]
 unique_name_in_owner = true
 visible = false
-layout_mode = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="Panel" type="PanelContainer" parent="UI/Menu/Lobby" unique_id=1824128349]
+[node name="Panel" type="PanelContainer" parent="Overlay/Lobby" unique_id=1824128349]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
-[node name="Margin" type="MarginContainer" parent="UI/Menu/Lobby/Panel" unique_id=1050040535]
+[node name="Margin" type="MarginContainer" parent="Overlay/Lobby/Panel" unique_id=1050040535]
 layout_mode = 2
 theme_override_constants/margin_left = 25
 theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 25
 
-[node name="VBox" type="VBoxContainer" parent="UI/Menu/Lobby/Panel/Margin" unique_id=1943321164]
+[node name="VBox" type="VBoxContainer" parent="Overlay/Lobby/Panel/Margin" unique_id=1943321164]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="SessionCode" type="Label" parent="UI/Menu/Lobby/Panel/Margin/VBox" unique_id=1841061971]
+[node name="SessionCode" type="Label" parent="Overlay/Lobby/Panel/Margin/VBox" unique_id=1841061971]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
@@ -284,7 +294,7 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="LobbyStatus" type="Label" parent="UI/Menu/Lobby/Panel/Margin/VBox" unique_id=332158459]
+[node name="LobbyStatus" type="Label" parent="Overlay/Lobby/Panel/Margin/VBox" unique_id=332158459]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
@@ -292,7 +302,7 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="StartButton" type="Button" parent="UI/Menu/Lobby/Panel/Margin/VBox" unique_id=458268936]
+[node name="StartButton" type="Button" parent="Overlay/Lobby/Panel/Margin/VBox" unique_id=458268936]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
@@ -303,19 +313,23 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 text = "Start Game"
 
-[node name="TextEdit" type="TextEdit" parent="UI/Menu" unique_id=961417896]
+[node name="TextEdit" type="TextEdit" parent="Overlay" unique_id=961417896]
 z_index = 12
-layout_mode = 0
-offset_left = 803.0
-offset_top = 646.0
-offset_right = 874.0
-offset_bottom = 708.0
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -83.0
+offset_top = -74.0
+offset_right = -12.0
+offset_bottom = -12.0
 theme_override_font_sizes/font_size = 30
 text = "V13"
 
-[connection signal="pressed" from="UI/Menu/Center/Panel/Margin/VBox/HostButton" to="." method="on_host_button_pressed"]
-[connection signal="text_submitted" from="UI/Menu/Center/Panel/Margin/VBox/CodeEntry" to="." method="on_code_entry_text_submitted"]
-[connection signal="pressed" from="UI/Menu/Center/Panel/Margin/VBox/JoinButton" to="." method="on_join_button_pressed"]
-[connection signal="pressed" from="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer/Left" to="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer/AnimSprite" method="_on_left_pressed"]
-[connection signal="pressed" from="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer/Right" to="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer/AnimSprite" method="_on_right_pressed"]
-[connection signal="pressed" from="UI/Menu/Lobby/Panel/Margin/VBox/StartButton" to="." method="on_start_button_pressed"]
+[connection signal="pressed" from="Overlay/Center/Panel/Margin/VBox/HostButton" to="." method="on_host_button_pressed"]
+[connection signal="text_submitted" from="Overlay/Center/Panel/Margin/VBox/CodeEntry" to="." method="on_code_entry_text_submitted"]
+[connection signal="pressed" from="Overlay/Center/Panel/Margin/VBox/JoinButton" to="." method="on_join_button_pressed"]
+[connection signal="pressed" from="Overlay/Center/Panel/Margin/VBox/Skins/HBoxContainer/Left" to="Overlay/Center/Panel/Margin/VBox/Skins/HBoxContainer/AnimSprite" method="_on_left_pressed"]
+[connection signal="pressed" from="Overlay/Center/Panel/Margin/VBox/Skins/HBoxContainer/Right" to="Overlay/Center/Panel/Margin/VBox/Skins/HBoxContainer/AnimSprite" method="_on_right_pressed"]
+[connection signal="pressed" from="Overlay/Lobby/Panel/Margin/VBox/StartButton" to="." method="on_start_button_pressed"]

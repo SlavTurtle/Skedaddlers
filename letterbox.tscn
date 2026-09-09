@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://be06nv7qpgwtg"]
+
+[ext_resource type="Script" uid="uid://oj4rotbugf4y" path="res://letterbox.gd" id="1_8uw1c"]
+
+[node name="Letterbox" type="CanvasLayer" unique_id=1273951814 groups=["letterbox"]]
+layer = 5
+script = ExtResource("1_8uw1c")
+color = Color(1, 0.62352943, 0.27058825, 1)
+
+[node name="Left" type="ColorRect" parent="." unique_id=2067016011]
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Right" type="ColorRect" parent="." unique_id=1605767404]
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Top" type="ColorRect" parent="." unique_id=50505327]
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Bottom" type="ColorRect" parent="." unique_id=1042927749]
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

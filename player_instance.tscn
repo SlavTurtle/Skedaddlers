@@ -97,6 +97,7 @@ position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=997468896]
+layer = 10
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=1739590064]
 layout_mode = 3
@@ -113,12 +114,13 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -350.0
-offset_right = 350.0
+offset_top = -420.0
+offset_right = 420.0
 grow_vertical = 0
-joystick_size = 150.0
-tip_size = 75.0
+joystick_size = 200.0
+tip_size = 90.0
 deadzone_ratio = 0.1
+initial_offset_ratio = Vector2(0.33, 0.67)
 action_left = &"move_left"
 action_right = &"move_right"
 action_up = &"move_up"
@@ -149,38 +151,39 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -300.0
-offset_top = -200.0
-offset_right = -30.0
-offset_bottom = -30.0
+offset_left = -420.0
+offset_top = -300.0
+offset_right = -38.0
+offset_bottom = -38.0
 script = ExtResource("6_gv8lk")
 
 [node name="Track" type="ColorRect" parent="CanvasLayer/Control/SkillCheck" unique_id=1028777983]
 layout_mode = 0
-offset_right = 270.0
-offset_bottom = 30.0
+anchor_right = 1.0
+offset_bottom = 48.0
 mouse_filter = 2
 color = Color(0.1, 0.1, 0.1, 0.7)
 
 [node name="Zone" type="ColorRect" parent="CanvasLayer/Control/SkillCheck/Track" unique_id=66467274]
 layout_mode = 0
+anchor_bottom = 1.0
 offset_right = 80.0
-offset_bottom = 30.0
 mouse_filter = 2
 color = Color(0.3, 0.85, 0.4, 0.9)
 
 [node name="Cursor" type="ColorRect" parent="CanvasLayer/Control/SkillCheck/Track" unique_id=635378834]
 layout_mode = 0
-offset_right = 6.0
-offset_bottom = 30.0
+anchor_bottom = 1.0
+offset_right = 8.0
 mouse_filter = 2
 
 [node name="BoostButton" type="Button" parent="CanvasLayer/Control/SkillCheck" unique_id=129603133]
 layout_mode = 0
-offset_top = 45.0
-offset_right = 270.0
-offset_bottom = 155.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 68.0
 focus_mode = 0
+theme_override_font_sizes/font_size = 32
 text = "BOOST"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=828349020]

@@ -26,6 +26,8 @@ func _process(delta: float) -> void:
 	time += SWEEP * (1.0 + streak * SPEED_STEP) * delta
 	pos = pingpong(time, 1.0)
 	cursor.position.x = pos * (track.size.x - cursor.size.x)
+	zone.position.x = zone_start * track.size.x
+	zone.size.x = zone_size * track.size.x
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -46,5 +48,3 @@ func attempt() -> void:
 func place_zone() -> void:
 	zone_size = maxf(ZONE_MAX - streak * ZONE_STEP, ZONE_MIN)
 	zone_start = randf() * (1.0 - zone_size)
-	zone.position.x = zone_start * track.size.x
-	zone.size.x = zone_size * track.size.x
