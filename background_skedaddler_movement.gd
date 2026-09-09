@@ -23,3 +23,7 @@ func _process(delta: float) -> void:
 			global_position.y = randf_range(region.position.y + 100.0, region.position.y + 650.0)
 			frame = randi_range(0, 21)
 			s = SPEED * randf_range(0.5, 2.0)
+	
+	if !random:
+		global_position.y = get_viewport_rect().size.y/2
+		
