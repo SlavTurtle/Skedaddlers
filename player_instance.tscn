@@ -5,7 +5,6 @@
 [ext_resource type="SpriteFrames" uid="uid://dm65mh0xyi3vv" path="res://creature_frames.tres" id="2_ilghq"]
 [ext_resource type="Shader" uid="uid://bkt8i8w5no4d2" path="res://outline.gdshader" id="3_xs81a"]
 [ext_resource type="Script" uid="uid://ckadafcicx85c" path="res://player_hud.gd" id="5_mpgq0"]
-[ext_resource type="Script" uid="uid://crew45gsuiud0" path="res://skill_check.gd" id="6_gv8lk"]
 [ext_resource type="Script" uid="uid://b3c7tx36oo8f1" path="res://player_sprite_manager.gd" id="24_ejs8e"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
@@ -29,6 +28,9 @@ colors = PackedColorArray(0.6748146, 0.67481464, 0.6748144, 1, 1, 1, 1, 0)
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 12.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gv8lk"]
+bg_color = Color(0, 0, 0, 0.18431373)
+
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gv8lk"]
 properties/0/path = NodePath(":position")
 properties/0/spawn = true
@@ -36,12 +38,15 @@ properties/0/replication_mode = 1
 properties/1/path = NodePath(":velocity")
 properties/1/spawn = true
 properties/1/replication_mode = 1
-properties/2/path = NodePath(":boost_time")
+properties/2/path = NodePath(":air_time")
 properties/2/spawn = true
 properties/2/replication_mode = 1
-properties/3/path = NodePath(":slow_time")
+properties/3/path = NodePath(":squash_time")
 properties/3/spawn = true
 properties/3/replication_mode = 1
+properties/4/path = NodePath(":slow_time")
+properties/4/spawn = true
+properties/4/replication_mode = 1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mpgq0"]
 radius = 38.0
@@ -54,13 +59,6 @@ script = ExtResource("1_xluoj")
 SKIN = 4
 camera_lookahead = 75.0
 
-[node name="BoostStar" type="Sprite2D" parent="." unique_id=464331025]
-visible = false
-modulate = Color(1, 0.85, 0.2, 1)
-position = Vector2(0, -5)
-scale = Vector2(0.7, 0.7)
-texture = ExtResource("2_3g367")
-
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1576727139]
 material = SubResource("ShaderMaterial_yf5fn")
 position = Vector2(0, 20)
@@ -68,6 +66,8 @@ sprite_frames = ExtResource("2_ilghq")
 frame = 4
 offset = Vector2(0, -30)
 script = ExtResource("24_ejs8e")
+boost_color = null
+slow_color = null
 
 [node name="WalkParticles" type="CPUParticles2D" parent="Sprite" unique_id=1029795326]
 z_index = -1
@@ -145,46 +145,23 @@ theme_override_font_sizes/font_size = 64
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SkillCheck" type="Control" parent="CanvasLayer/Control" unique_id=426944698]
-anchors_preset = 0
+[node name="JumpButton" type="Button" parent="CanvasLayer/Control" unique_id=1426914466]
+layout_mode = 1
+anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -420.0
-offset_top = -300.0
+offset_left = -344.0
+offset_top = -234.0
 offset_right = -38.0
 offset_bottom = -38.0
-script = ExtResource("6_gv8lk")
-
-[node name="Track" type="ColorRect" parent="CanvasLayer/Control/SkillCheck" unique_id=1028777983]
-layout_mode = 0
-anchor_right = 1.0
-offset_bottom = 48.0
-mouse_filter = 2
-color = Color(0.1, 0.1, 0.1, 0.7)
-
-[node name="Zone" type="ColorRect" parent="CanvasLayer/Control/SkillCheck/Track" unique_id=66467274]
-layout_mode = 0
-anchor_bottom = 1.0
-offset_right = 80.0
-mouse_filter = 2
-color = Color(0.3, 0.85, 0.4, 0.9)
-
-[node name="Cursor" type="ColorRect" parent="CanvasLayer/Control/SkillCheck/Track" unique_id=635378834]
-layout_mode = 0
-anchor_bottom = 1.0
-offset_right = 8.0
-mouse_filter = 2
-
-[node name="BoostButton" type="Button" parent="CanvasLayer/Control/SkillCheck" unique_id=129603133]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 68.0
+grow_horizontal = 0
+grow_vertical = 0
 focus_mode = 0
 theme_override_font_sizes/font_size = 32
-text = "BOOST"
+theme_override_styles/normal = SubResource("StyleBoxFlat_gv8lk")
+text = "JUMP"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=828349020]
 replication_config = SubResource("SceneReplicationConfig_gv8lk")
@@ -204,6 +181,18 @@ text = "Nickname"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="FailLabel" type="Label" parent="." unique_id=1764486414]
+offset_left = -131.0
+offset_top = -92.0
+offset_right = 131.0
+offset_bottom = -57.0
+theme_override_colors/font_color = Color(0.7, 0.3, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="KillZone" type="Area2D" parent="." unique_id=1680221694]
 visible = false
 monitoring = false
@@ -213,5 +202,5 @@ monitorable = false
 position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_mpgq0")
 
-[connection signal="pressed" from="CanvasLayer/Control/SkillCheck/BoostButton" to="CanvasLayer/Control/SkillCheck" method="attempt"]
+[connection signal="pressed" from="CanvasLayer/Control/JumpButton" to="." method="jump"]
 [connection signal="body_entered" from="KillZone" to="." method="on_kill_zone_body_entered"]

@@ -13,7 +13,7 @@ config_version=5
 config/name="Skedaddlers"
 run/main_scene="uid://ia120td84wk2"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="uid://1m32x0cbn24m"
+config/icon="uid://cjt7ihbb1e0sn"
 config/windows_native_icon="res://skedaddlers_icon.ico"
 
 [autoload]

@@ -8,21 +8,24 @@ extends CharacterBody2D
 
 const SPEED = 150.0
 const HEAD_START = 5
-const BOOST = 1.3
-const BOOST_TIME = 1.0
-const STAR_TIME = 0.25
+const BOOST = 1.5
 const SLOW = 0.75
 const SLOW_TIME = 1.0
-const BOOST_COLOR = Color(1, 0.85, 0.2)
-const MISS_COLOR = Color(0.7, 0.3, 1)
+const JUMP_TIME = 0.45
+const JUMP_HEIGHT = 25.0
+const SQUASH_MAX = 0.5
+const SQUASH_MIN = 0.15
+const SQUASH_STEP = 0.05
 
-var boost_time := 0.0
+var air_time := 0.0
+var squash_time := 0.0
 var slow_time := 0.0
+var streak := 0
 
 @onready var hud: CanvasLayer = $CanvasLayer
 @onready var nick_shower: RichTextLabel = $NickShower
 @onready var blindfold: ColorRect = $CanvasLayer/Control/Blindfold
-@onready var boost_star: Sprite2D = $BoostStar
+@onready var fail_label: Label = $FailLabel
 
 
 func _enter_tree() -> void:
@@ -39,38 +42,78 @@ func _ready() -> void:
 	hud.visible = is_local
 	hud.process_mode = Node.PROCESS_MODE_INHERIT if is_local else Node.PROCESS_MODE_DISABLED
 	set_physics_process(is_local)
+	set_process_unhandled_key_input(is_local)
+	if not is_local:
+		fail_label.queue_free()
 	if is_local and is_host and Lobby.players.size()>1:
 		head_start()
 
 
-func _process(_delta: float) -> void:
-	var boosted := boost_time > BOOST_TIME - STAR_TIME
-	var missed := slow_time > SLOW_TIME - STAR_TIME
-	boost_star.visible = boosted or missed
-	boost_star.modulate = BOOST_COLOR if boosted else MISS_COLOR
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.pressed and not event.echo and event.keycode == KEY_SPACE:
+		jump()
 
 
-func speed_boost() -> void:
-	slow_time = 0.0
-	boost_time = BOOST_TIME
+func jump() -> void:
+	if slow_time > 0.0:
+		return
+	if air_time > 0.0:
+		fail("too early")
+		return
+	streak = streak + 1 if squash_time > 0.0 else 0
+	squash_time = 0.0
+	air_time = JUMP_TIME
 
 
-func speed_penalty() -> void:
-	boost_time = 0.0
+func fail(reason: String) -> void:
+	air_time = 0.0
+	squash_time = 0.0
+	streak = 0
 	slow_time = SLOW_TIME
+	fail_label.text = reason
+	fail_label.show()
+
+
+func boosted() -> bool:
+	return air_time > 0.0 or squash_time > 0.0
+
+
+func stretch() -> Vector2:
+	if air_time > 0.0:
+		return Vector2(0.8, 1.3)
+	if squash_time > 0.0 or slow_time > 0.0:
+		return Vector2(1.3, 0.7)
+	return Vector2.ONE
+
+
+func hop() -> float:
+	if air_time <= 0.0:
+		return 0.0
+	return sin(air_time / JUMP_TIME * PI) * JUMP_HEIGHT
 
 
 func _physics_process(delta: float) -> void:
-	boost_time = maxf(boost_time - delta, 0.0)
-	slow_time = maxf(slow_time - delta, 0.0)
+	if air_time > 0.0:
+		air_time -= delta
+		if air_time <= 0.0:
+			squash_time = maxf(SQUASH_MAX - streak * SQUASH_STEP, SQUASH_MIN)
+	elif squash_time > 0.0:
+		squash_time -= delta
+		if squash_time <= 0.0:
+			fail("too late")
+	elif slow_time > 0.0:
+		slow_time -= delta
+		if slow_time <= 0.0:
+			fail_label.hide()
+
 	var direction := Vector2(
 		Input.get_axis("move_left", "move_right"),
 		Input.get_axis("move_up", "move_down"),
 	)
 	var speed := SPEED * speed_multiplier
-	if boost_time > 0.0:
+	if boosted():
 		speed *= BOOST
-	if slow_time > 0.0:
+	elif slow_time > 0.0:
 		speed *= SLOW
 	if direction.is_zero_approx():
 		velocity = velocity.move_toward(Vector2.ZERO, speed)
