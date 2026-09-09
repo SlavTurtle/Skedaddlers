@@ -1,7 +1,7 @@
 class_name TubeTracker extends RefCounted
 
 
-const MAX_INTERVAL := 120.0 #sec
+const MAX_INTERVAL := 15.0 #sec
 
 
 signal failed

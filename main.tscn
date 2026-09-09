@@ -1,12 +1,321 @@
 [gd_scene format=3 uid="uid://ia120td84wk2"]
 
-[ext_resource type="Script" uid="uid://cy006uvidc4y" path="res://addons/tube/tube_client.gd" id="1_0xm2m"]
-[ext_resource type="Resource" uid="uid://hecrdknxkta0" path="res://TubeContext.tres" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://ywo8yq02rp1a" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Shader" uid="uid://bkt8i8w5no4d2" path="res://outline.gdshader" id="3_272bh"]
+[ext_resource type="PackedScene" uid="uid://10g65n422en1" path="res://background_skedaddler.tscn" id="4_1bvp3"]
+[ext_resource type="SpriteFrames" uid="uid://dm65mh0xyi3vv" path="res://creature_frames.tres" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://bews535cvrcyt" path="res://main_menu_skin_chooser.gd" id="6_5vw27"]
+[ext_resource type="Texture2D" uid="uid://kmmk4xe372wu" path="res://arrow-left-svgrepo-com.svg" id="6_7mycd"]
+[ext_resource type="Texture2D" uid="uid://ihbhf07k21ev" path="res://arrow-right-svgrepo-com.svg" id="7_272bh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.43137255)
+shadow_size = 10
+shadow_offset = Vector2(10.665, 11.815)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.62352943, 0.27058825, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sep"]
+bg_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_entry"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8627451, 0.8627451, 0.8627451, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5vw27"]
+shader = ExtResource("3_272bh")
+shader_parameter/color_inner = Color(1, 1, 1, 1)
+shader_parameter/color_outer = Color(0, 0, 0, 1)
+shader_parameter/width_inner = 3.0000001425
+shader_parameter/width_outer = 3.0000001425
+shader_parameter/pattern = 1
+shader_parameter/inside = false
+shader_parameter/add_margins = true
 
 [node name="Main" type="Node" unique_id=1780695578]
+script = ExtResource("1_h2yge")
 
-[node name="TubeClient" type="Node" parent="." unique_id=728242364]
-script = ExtResource("1_0xm2m")
-context = ExtResource("2_h2yge")
-peer_signaling_timeout = 5.0
-metadata/_custom_type_script = "uid://cy006uvidc4y"
+[node name="UI" type="CanvasLayer" parent="." unique_id=204837216]
+
+[node name="Menu" type="Control" parent="UI" unique_id=567658070]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="UI/Menu" unique_id=1766027070]
+z_index = -2
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.6117647, 0.60784316, 1, 1)
+
+[node name="BackgroundSkedaddler6" parent="UI/Menu" unique_id=36284952 instance=ExtResource("4_1bvp3")]
+material = null
+position = Vector2(-222.99998, 326.99997)
+scale = Vector2(1.5, 1.5)
+frame = 22
+SPEED = 50.0
+random = false
+
+[node name="BackgroundSkedaddler7" parent="UI/Menu" unique_id=1142543966 instance=ExtResource("4_1bvp3")]
+material = null
+position = Vector2(227, 327)
+scale = Vector2(1.5, 1.5)
+frame = 22
+SPEED = 50.0
+random = false
+
+[node name="BackgroundSkedaddler8" parent="UI/Menu" unique_id=2094790204 instance=ExtResource("4_1bvp3")]
+material = null
+position = Vector2(677, 327)
+scale = Vector2(1.5, 1.5)
+frame = 22
+SPEED = 50.0
+random = false
+
+[node name="BackgroundSkedaddler" parent="UI/Menu" unique_id=1329428847 instance=ExtResource("4_1bvp3")]
+position = Vector2(-127.99997, 130)
+frame = 7
+
+[node name="BackgroundSkedaddler2" parent="UI/Menu" unique_id=1489779461 instance=ExtResource("4_1bvp3")]
+position = Vector2(-260, 371)
+frame = 5
+
+[node name="BackgroundSkedaddler3" parent="UI/Menu" unique_id=1827328099 instance=ExtResource("4_1bvp3")]
+position = Vector2(-123.000015, 575)
+
+[node name="BackgroundSkedaddler4" parent="UI/Menu" unique_id=1345643026 instance=ExtResource("4_1bvp3")]
+position = Vector2(-373, 558)
+frame = 4
+
+[node name="BackgroundSkedaddler5" parent="UI/Menu" unique_id=776640041 instance=ExtResource("4_1bvp3")]
+position = Vector2(-348.00003, 151.00003)
+frame = 2
+
+[node name="Center" type="CenterContainer" parent="UI/Menu" unique_id=2136119172]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="UI/Menu/Center" unique_id=1120437079]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="UI/Menu/Center/Panel" unique_id=319474497]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBox" type="VBoxContainer" parent="UI/Menu/Center/Panel/Margin" unique_id=1568312577]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=1611088381]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_chip")
+
+[node name="Title" type="RichTextLabel" parent="UI/Menu/Center/Panel/Margin/VBox/PanelContainer" unique_id=979284577]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 35
+theme_override_font_sizes/bold_font_size = 33
+bbcode_enabled = true
+text = "[color=#a047ff][wave]SKEDADDLERS"
+tab_size = 6
+horizontal_alignment = 1
+
+[node name="HostButton" type="Button" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=1407018922]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "Host Game"
+
+[node name="Separator" type="HSeparator" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=82606561]
+layout_mode = 2
+theme_override_constants/separation = 4
+theme_override_styles/separator = SubResource("StyleBoxFlat_sep")
+
+[node name="CodeEntry" type="LineEdit" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=1023568764]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_colors/font_placeholder_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_colors/caret_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_entry")
+placeholder_text = "Session code"
+alignment = 1
+max_length = 16
+
+[node name="JoinButton" type="Button" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=517990415]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "Join Game"
+
+[node name="Status" type="Label" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=340693926]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Name" type="LineEdit" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=1303067810]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_colors/font_placeholder_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_colors/caret_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_entry")
+placeholder_text = "Enter Name"
+alignment = 1
+max_length = 16
+
+[node name="Skins" type="PanelContainer" parent="UI/Menu/Center/Panel/Margin/VBox" unique_id=543963372]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_chip")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Menu/Center/Panel/Margin/VBox/Skins" unique_id=23601050]
+layout_mode = 2
+
+[node name="AnimSprite" type="AnimatedSprite2D" parent="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer" unique_id=769184851]
+unique_name_in_owner = true
+texture_filter = 1
+material = SubResource("ShaderMaterial_5vw27")
+position = Vector2(131, 16)
+sprite_frames = ExtResource("5_lquwl")
+script = ExtResource("6_5vw27")
+
+[node name="Left" type="TouchScreenButton" parent="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer" unique_id=254509167]
+position = Vector2(-1.0000001, -15.000002)
+scale = Vector2(0.1, 0.1)
+texture_normal = ExtResource("6_7mycd")
+
+[node name="Right" type="TouchScreenButton" parent="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer" unique_id=542042390]
+position = Vector2(179.99998, -17.000002)
+scale = Vector2(0.1, 0.1)
+texture_normal = ExtResource("7_272bh")
+
+[node name="Lobby" type="CenterContainer" parent="UI/Menu" unique_id=831767432]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="UI/Menu/Lobby" unique_id=1824128349]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="UI/Menu/Lobby/Panel" unique_id=1050040535]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBox" type="VBoxContainer" parent="UI/Menu/Lobby/Panel/Margin" unique_id=1943321164]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="SessionCode" type="Label" parent="UI/Menu/Lobby/Panel/Margin/VBox" unique_id=1841061971]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LobbyStatus" type="Label" parent="UI/Menu/Lobby/Panel/Margin/VBox" unique_id=332158459]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="UI/Menu/Lobby/Panel/Margin/VBox" unique_id=458268936]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "Start Game"
+
+[node name="TextEdit" type="TextEdit" parent="UI/Menu" unique_id=961417896]
+z_index = 12
+layout_mode = 0
+offset_left = 803.0
+offset_top = 646.0
+offset_right = 874.0
+offset_bottom = 708.0
+theme_override_font_sizes/font_size = 30
+text = "V13"
+
+[connection signal="pressed" from="UI/Menu/Center/Panel/Margin/VBox/HostButton" to="." method="on_host_button_pressed"]
+[connection signal="text_submitted" from="UI/Menu/Center/Panel/Margin/VBox/CodeEntry" to="." method="on_code_entry_text_submitted"]
+[connection signal="pressed" from="UI/Menu/Center/Panel/Margin/VBox/JoinButton" to="." method="on_join_button_pressed"]
+[connection signal="pressed" from="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer/Left" to="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer/AnimSprite" method="_on_left_pressed"]
+[connection signal="pressed" from="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer/Right" to="UI/Menu/Center/Panel/Margin/VBox/Skins/HBoxContainer/AnimSprite" method="_on_right_pressed"]
+[connection signal="pressed" from="UI/Menu/Lobby/Panel/Margin/VBox/StartButton" to="." method="on_start_button_pressed"]

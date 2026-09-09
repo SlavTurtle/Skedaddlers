@@ -1,8 +1,19 @@
 [gd_scene format=3 uid="uid://10g65n422en1"]
 
 [ext_resource type="SpriteFrames" uid="uid://dm65mh0xyi3vv" path="res://creature_frames.tres" id="1_b5ugo"]
+[ext_resource type="Shader" uid="uid://bkt8i8w5no4d2" path="res://outline.gdshader" id="1_sfnvv"]
 [ext_resource type="Script" uid="uid://bvamcudmwd4w7" path="res://background_skedaddler_movement.gd" id="2_2l2e5"]
 [ext_resource type="Texture2D" uid="uid://dlk6mncisfd14" path="res://star.png" id="3_2l2e5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t6mil"]
+shader = ExtResource("1_sfnvv")
+shader_parameter/color_inner = Color(1, 1, 1, 1)
+shader_parameter/color_outer = Color(0, 0, 0, 1)
+shader_parameter/width_inner = 3.0000001425
+shader_parameter/width_outer = 3.0000001425
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
 
 [sub_resource type="Curve" id="Curve_sfnvv"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.11442006, 0.48693585), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -14,6 +25,7 @@ colors = PackedColorArray(0.6748146, 0.67481464, 0.6748144, 1, 1, 1, 1, 0)
 
 [node name="BackgroundSkedaddler" type="AnimatedSprite2D" unique_id=36284952]
 texture_filter = 1
+material = SubResource("ShaderMaterial_t6mil")
 scale = Vector2(2.5, 2.5)
 sprite_frames = ExtResource("1_b5ugo")
 script = ExtResource("2_2l2e5")

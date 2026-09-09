@@ -3,8 +3,20 @@
 [ext_resource type="Script" uid="uid://62hgj180sacp" path="res://player_controller.gd" id="1_xluoj"]
 [ext_resource type="Texture2D" uid="uid://dlk6mncisfd14" path="res://star.png" id="2_3g367"]
 [ext_resource type="SpriteFrames" uid="uid://dm65mh0xyi3vv" path="res://creature_frames.tres" id="2_ilghq"]
+[ext_resource type="Shader" uid="uid://bkt8i8w5no4d2" path="res://outline.gdshader" id="3_xs81a"]
 [ext_resource type="Script" uid="uid://ckadafcicx85c" path="res://player_hud.gd" id="5_mpgq0"]
+[ext_resource type="Script" uid="uid://crew45gsuiud0" path="res://skill_check.gd" id="6_gv8lk"]
 [ext_resource type="Script" uid="uid://b3c7tx36oo8f1" path="res://player_sprite_manager.gd" id="24_ejs8e"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
+shader = ExtResource("3_xs81a")
+shader_parameter/color_inner = Color(1, 1, 1, 1)
+shader_parameter/color_outer = Color(0, 0, 0, 1)
+shader_parameter/width_inner = 3.0000001425
+shader_parameter/width_outer = 3.0000001425
+shader_parameter/pattern = 1
+shader_parameter/inside = false
+shader_parameter/add_margins = true
 
 [sub_resource type="Curve" id="Curve_g4v7s"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.11442006, 0.48693585), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -15,25 +27,51 @@ offsets = PackedFloat32Array(0.38833332, 0.96166664)
 colors = PackedColorArray(0.6748146, 0.67481464, 0.6748144, 1, 1, 1, 1, 0)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 50.0
+radius = 12.0
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gv8lk"]
+properties/0/path = NodePath(":position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(":velocity")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(":boost_time")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(":slow_time")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mpgq0"]
+radius = 38.0
 
 [node name="PlayerInstance" type="CharacterBody2D" unique_id=784024300]
 texture_filter = 1
 motion_mode = 1
+wall_min_slide_angle = 0.0
 script = ExtResource("1_xluoj")
-SKIN = 7
+SKIN = 4
 camera_lookahead = 75.0
 
+[node name="BoostStar" type="Sprite2D" parent="." unique_id=464331025]
+visible = false
+modulate = Color(1, 0.85, 0.2, 1)
+position = Vector2(0, -5)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_3g367")
+
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1576727139]
-position = Vector2(0, 45)
-scale = Vector2(1.5, 1.5)
+material = SubResource("ShaderMaterial_yf5fn")
+position = Vector2(0, 20)
 sprite_frames = ExtResource("2_ilghq")
-frame = 7
+frame = 4
 offset = Vector2(0, -30)
 script = ExtResource("24_ejs8e")
 
 [node name="WalkParticles" type="CPUParticles2D" parent="Sprite" unique_id=1029795326]
 z_index = -1
+z_as_relative = false
 position = Vector2(-20, -5)
 scale = Vector2(0.6666667, 0.6666667)
 amount = 20
@@ -55,7 +93,7 @@ scale_amount_curve = SubResource("Curve_g4v7s")
 color_ramp = SubResource("Gradient_yf5fn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=821286842]
-visible = false
+position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=997468896]
@@ -89,7 +127,64 @@ action_down = &"move_down"
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=780837421]
 layout_mode = 0
 
+[node name="Blindfold" type="ColorRect" parent="CanvasLayer/Control" unique_id=373220105]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Countdown" type="Label" parent="CanvasLayer/Control/Blindfold" unique_id=1849547780]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillCheck" type="Control" parent="CanvasLayer/Control" unique_id=426944698]
+anchors_preset = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -200.0
+offset_right = -30.0
+offset_bottom = -30.0
+script = ExtResource("6_gv8lk")
+
+[node name="Track" type="ColorRect" parent="CanvasLayer/Control/SkillCheck" unique_id=1028777983]
+layout_mode = 0
+offset_right = 270.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.1, 0.1, 0.1, 0.7)
+
+[node name="Zone" type="ColorRect" parent="CanvasLayer/Control/SkillCheck/Track" unique_id=66467274]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.3, 0.85, 0.4, 0.9)
+
+[node name="Cursor" type="ColorRect" parent="CanvasLayer/Control/SkillCheck/Track" unique_id=635378834]
+layout_mode = 0
+offset_right = 6.0
+offset_bottom = 30.0
+mouse_filter = 2
+
+[node name="BoostButton" type="Button" parent="CanvasLayer/Control/SkillCheck" unique_id=129603133]
+layout_mode = 0
+offset_top = 45.0
+offset_right = 270.0
+offset_bottom = 155.0
+focus_mode = 0
+text = "BOOST"
+
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=828349020]
+replication_config = SubResource("SceneReplicationConfig_gv8lk")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=239244352]
 position_smoothing_speed = 0.0
@@ -105,3 +200,15 @@ theme_override_font_sizes/normal_font_size = 12
 text = "Nickname"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="KillZone" type="Area2D" parent="." unique_id=1680221694]
+visible = false
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="KillZone" unique_id=885012225]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_mpgq0")
+
+[connection signal="pressed" from="CanvasLayer/Control/SkillCheck/BoostButton" to="CanvasLayer/Control/SkillCheck" method="attempt"]
+[connection signal="body_entered" from="KillZone" to="." method="on_kill_zone_body_entered"]

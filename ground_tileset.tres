@@ -1,0 +1,64 @@
+[gd_resource type="TileSet" format=3 uid="uid://ccj7cwcp1xc5b"]
+
+[ext_resource type="Texture2D" uid="uid://cyo3nkjyak5h2" path="res://kenney_blockPack_tilesheet.png" id="1_ukm1i"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lfgfp"]
+texture = ExtResource("1_ukm1i")
+margins = Vector2i(0, 26)
+separation = Vector2i(0, 26)
+texture_region_size = Vector2i(64, 74)
+1:2/0 = 0
+1:2/0/texture_origin = Vector2i(0, -5)
+1:2/0/y_sort_origin = 32
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 20.36364, -32, 20.36364)
+0:3/animation_speed = 4.0
+0:3/animation_frame_0/duration = 1.0
+0:3/animation_frame_1/duration = 1.0
+0:3/animation_frame_2/duration = 1.0
+0:3/animation_frame_3/duration = 1.0
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 37.818184, -32, 37.818184)
+1:1/0 = 0
+4:1/0 = 0
+7:1/0 = 0
+7:1/0/y_sort_origin = 32
+10:1/0 = 0
+13:1/0 = 0
+16:1/0 = 0
+3:2/0 = 0
+3:2/0/texture_origin = Vector2i(0, -5)
+3:2/0/y_sort_origin = 32
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 8, 0, 0, 32, 8, 32, 40, -32, 40)
+6:2/0 = 0
+6:2/0/texture_origin = Vector2i(0, -5)
+6:2/0/y_sort_origin = 32
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 8, 0, 0, 32, 8, 32, 40, -32, 40)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ukm1i"]
+texture = ExtResource("1_ukm1i")
+margins = Vector2i(576, 400)
+texture_region_size = Vector2i(64, 100)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -18)
+0:0/0/y_sort_origin = 32
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, 32, 8, 64, -8, 64)
+1:0/0 = 0
+1:0/0/texture_origin = Vector2i(0, -18)
+1:0/0/y_sort_origin = 32
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, 32, 8, 64, -8, 64)
+2:0/0 = 0
+2:0/0/texture_origin = Vector2i(0, -18)
+2:0/0/y_sort_origin = 32
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, 32, 8, 64, -8, 64)
+3:0/0 = 0
+3:0/0/texture_origin = Vector2i(0, -18)
+3:0/0/y_sort_origin = 32
+4:0/0 = 0
+4:0/0/texture_origin = Vector2i(0, -18)
+4:0/0/y_sort_origin = 32
+
+[resource]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_lfgfp")
+sources/1 = SubResource("TileSetAtlasSource_ukm1i")

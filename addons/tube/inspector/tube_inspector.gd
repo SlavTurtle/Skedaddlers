@@ -12,7 +12,9 @@ const MESSAGE_ITEM_CONTROL_SCENE := preload("uid://cfsei3airwx4s")
 const STATE_COLORS := {
 	TubeClient.State.IDLE: Color.BEIGE,
 	TubeClient.State.CREATING_SESSION: Color.CYAN,
+	TubeClient.State.TRY_CREATING_SESSION: Color.CYAN,
 	TubeClient.State.JOINING_SESSION: Color.CYAN,
+	TubeClient.State.TRY_JOINING_SESSION: Color.CYAN,
 	TubeClient.State.SESSION_CREATED: Color.PALE_GREEN,
 	TubeClient.State.SESSION_JOINED: Color.PALE_GREEN,
 }
@@ -69,12 +71,6 @@ const SIGNALING_COLORS := {
 				client._peer_initiated.disconnect(
 					_on_client_peer_initiated
 				)
-				client._upnp.port_mapped.disconnect(
-					_on_client_port_mapped
-				)
-				client._upnp.warning_raised.disconnect(
-					_on_client_upnp_warning_raised
-				)
 			
 			
 			if null != x:
@@ -117,12 +113,6 @@ const SIGNALING_COLORS := {
 				)
 				x._peer_initiated.connect(
 					_on_client_peer_initiated
-				)
-				x._upnp.port_mapped.connect(
-					_on_client_port_mapped
-				)
-				x._upnp.warning_raised.connect(
-					_on_client_upnp_warning_raised
 				)
 				
 				
@@ -347,10 +337,10 @@ func _on_client_error_raised(code: int, message: String):
 func _on_client_session_initiated():
 	clear()
 	match client.state:
-		TubeClient.State.JOINING_SESSION:
+		TubeClient.State.JOINING_SESSION, TubeClient.State.TRY_JOINING_SESSION:
 			switch_to_joined_config()
 		
-		TubeClient.State.CREATING_SESSION:
+		TubeClient.State.CREATING_SESSION, TubeClient.State.TRY_CREATING_SESSION:
 			switch_to_created_config()
 		
 		TubeClient.State.IDLE:
@@ -449,14 +439,3 @@ func _on_client_peer_initiated(peer: TubePeer):
 		"peer_id": peer.id,
 	}))
 	update.call_deferred()
-
-
-func _on_client_port_mapped(public_port: int, local_port: int):
-	add_message_item_control("Port {port} mapped to internal port {internal_port}".format({
-		"port": public_port,
-		"internal_port": local_port
-	}))
-
-
-func _on_client_upnp_warning_raised(message: String):
-	add_message_item_control("Upnp: " + message).warning()

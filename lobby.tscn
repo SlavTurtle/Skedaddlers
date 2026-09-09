@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cyebhevt5kl2x"]
+
+[ext_resource type="Script" uid="uid://cj068xh8qit6r" path="res://lobby.gd" id="1_2wvic"]
+[ext_resource type="Script" uid="uid://cy006uvidc4y" path="res://addons/tube/tube_client.gd" id="2_tftiq"]
+[ext_resource type="Resource" uid="uid://hecrdknxkta0" path="res://TubeContext.tres" id="3_1gg6n"]
+
+[node name="Lobby" type="Node" unique_id=833456570]
+script = ExtResource("1_2wvic")
+
+[node name="TubeClient" type="Node" parent="." unique_id=212703170]
+script = ExtResource("2_tftiq")
+context = ExtResource("3_1gg6n")
+peer_signaling_max_attempts = 8
+
+[connection signal="peer_connected" from="TubeClient" to="." method="on_peer_connected"]
+[connection signal="peer_disconnected" from="TubeClient" to="." method="on_peer_disconnected"]
+[connection signal="session_created" from="TubeClient" to="." method="on_session_created"]
+[connection signal="session_left" from="TubeClient" to="." method="on_session_left"]
