@@ -29,7 +29,7 @@ func on_host_button_pressed() -> void:
 
 
 func on_join_button_pressed() -> void:
-	var code := code_entry.text.strip_edges().to_upper()
+	var code := code_entry.text.strip_edges().to_lower()
 	if not Lobby.is_code_valid(code):
 		status.text = "That code is not valid."
 		return

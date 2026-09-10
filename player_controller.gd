@@ -11,7 +11,9 @@ const HEAD_START = 5
 const BOOST = 1.5
 const SLOW = 0.75
 const SLOW_TIME = 1.0
-const JUMP_TIME = 0.45
+const JUMP_TIME_MIN = 0.5
+const JUMP_TIME_MAX = 1.0
+var jump_time:float = 0.5
 const JUMP_HEIGHT = 25.0
 const SQUASH_MAX = 0.5
 const SQUASH_MIN = 0.15
@@ -35,7 +37,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	nick_shower.text = nickname
 	$Sprite.frame = SKIN
-	var is_local := is_multiplayer_authority()
+	var is_local := is_multiplayer_authority() or (self.get_parent()==get_tree().root)
 	var is_host := name == "1"
 	$Camera.enabled = is_local
 	$KillZone.monitoring = is_local and is_host
@@ -62,8 +64,11 @@ func jump() -> void:
 		return
 	streak = streak + 1 if squash_time > 0.0 else 0
 	squash_time = 0.0
-	air_time = JUMP_TIME
+	randomize_jump_length()
+	air_time = jump_time
 
+func randomize_jump_length() -> void:
+	jump_time = randf_range(JUMP_TIME_MIN, JUMP_TIME_MAX)
 
 func fail(reason: String) -> void:
 	air_time = 0.0
@@ -89,7 +94,7 @@ func stretch() -> Vector2:
 func hop() -> float:
 	if air_time <= 0.0:
 		return 0.0
-	return sin(air_time / JUMP_TIME * PI) * JUMP_HEIGHT
+	return sin(air_time / jump_time * PI) * JUMP_HEIGHT
 
 
 func _physics_process(delta: float) -> void:

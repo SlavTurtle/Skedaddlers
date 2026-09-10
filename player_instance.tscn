@@ -66,8 +66,6 @@ sprite_frames = ExtResource("2_ilghq")
 frame = 4
 offset = Vector2(0, -30)
 script = ExtResource("24_ejs8e")
-boost_color = null
-slow_color = null
 
 [node name="WalkParticles" type="CPUParticles2D" parent="Sprite" unique_id=1029795326]
 z_index = -1
@@ -120,7 +118,6 @@ grow_vertical = 0
 joystick_size = 200.0
 tip_size = 90.0
 deadzone_ratio = 0.1
-initial_offset_ratio = Vector2(0.33, 0.67)
 action_left = &"move_left"
 action_right = &"move_right"
 action_up = &"move_up"

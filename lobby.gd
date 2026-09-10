@@ -18,7 +18,8 @@ var mobile_web := OS.has_feature("web_android") or OS.has_feature("web_ios")
 func _input(event: InputEvent) -> void:
 	if not OS.has_feature("web_android") or get_viewport().gui_get_focus_owner() is LineEdit:
 		return
-	if event is InputEventScreenTouch and event.pressed and DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
+	if event is InputEventScreenTouch and not event.pressed and DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
+		set_process_input(false)
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 

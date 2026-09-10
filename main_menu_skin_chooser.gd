@@ -5,7 +5,7 @@ var max_frame: int
 
 
 func _ready() -> void:
-	max_frame = sprite_frames.get_frame_count("default")
+	max_frame = 22#sprite_frames.get_frame_count("default")
 
 
 func _on_left_pressed() -> void:
